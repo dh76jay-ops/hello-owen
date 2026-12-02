@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Hello أوين</title>
+
+  <!-- Elegant fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@1,500&display=swap"
+    rel="stylesheet">
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+
+      min-height: 100vh;
+
+      background:
+        linear-gradient(
+          135deg,
+          #eeeae2 0%,
+          #e7e2d9 50%,
+          #ece8e0 100%
+        );
+
+      color: #28241f;
+
+      font-family: "DM Sans", sans-serif;
+
+      overflow-x: hidden;
+    }
+
+
+    /* subtle paper texture */
+
+    body::before {
+      content: "";
+
+      position: fixed;
+
+      inset: 0;
+
+      pointer-events: none;
+
+      opacity: 0.18;
+
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(80, 65, 45, 0.025) 0px,
+          rgba(80, 65, 45, 0.025) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+
+      z-index: 0;
+    }
+
+
+    /* MAIN PAGE */
+
+    .page {
+      position: relative;
+
+      z-index: 1;
+
+      width: 100%;
+
+      min-height: 100vh;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 25px;
+    }
+
+
+    /* CENTRAL CARD */
+
+    .card {
+      width: min(760px, 100%);
+
+      min-height: 92vh;
+
+      padding: 70px 8vw;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: center;
+
+      text-align: center;
+
+      position: relative;
+
+      background:
+        rgba(238, 234, 226, 0.52);
+
+      border:
+        1px solid rgba(55, 45, 35, 0.13);
+
+      box-shadow:
+        0 25px 80px rgba(55, 45, 35, 0.08);
+    }
+
+
+    /* CORNER DESIGN */
+
+    .corner {
+      position: absolute;
+
+      width: 70px;
+
+      height: 70px;
+
+      opacity: 0.28;
+    }
+
+
+    .corner::before,
+    .corner::after {
+      content: "";
+
+      position: absolute;
+
+      background: #28241f;
+    }
+
+
+    .top-left {
+      top: 20px;
+
+      left: 20px;
+    }
+
+
+    .top-left::before {
+      width: 1px;
+
+      height: 70px;
+
+      left: 0;
+
+      top: 0;
+    }
+
+
+    .top-left::after {
+      width: 70px;
+
+      height: 1px;
+
+      left: 0;
+
+      top: 0;
+    }
+
+
+    .bottom-right {
+      bottom: 20px;
+
+      right: 20px;
+    }
+
+
+    .bottom-right::before {
+      width: 1px;
+
+      height: 70px;
+
+      right: 0;
+
+      bottom: 0;
+    }
+
+
+    .bottom-right::after {
+      width: 70px;
+
+      height: 1px;
+
+      right: 0;
+
+      bottom: 0;
+    }
+
+
+    /* TOP INFORMATION */
+
+    .top {
+      position: absolute;
+
+      top: 35px;
+
+      left: 50px;
+
+      right: 50px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      font-size: 10px;
+
+      letter-spacing: 0.18em;
+
+      text-transform: uppercase;
+
+      opacity: 0.5;
+    }
+
+
+    /* SMALL INTRO */
+
+    .small {
+      font-family: "Playfair Display", serif;
+
+      font-style: italic;
+
+      font-size: clamp(19px, 4vw, 26px);
+
+      margin-bottom: 20px;
+
+      opacity: 0.72;
+    }
+
+
+    /* HELLO */
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+
+      font-weight: 500;
+
+      font-size: clamp(90px, 18vw, 170px);
+
+      line-height: 0.7;
+
+      margin: 0;
+
+      letter-spacing: -0.06em;
+    }
+
+
+    /* NAME */
+
+    .name {
+      margin-top: 32px;
+
+      font-family: "Playfair Display", serif;
+
+      font-style: italic;
+
+      font-size: clamp(30px, 6vw, 48px);
+
+      direction: rtl;
+    }
+
+
+    /* MALAY MESSAGE */
+
+    .message {
+      margin: 50px auto 0;
+
+      max-width: 500px;
+
+      line-height: 1.9;
+
+      font-size: 15px;
+
+      letter-spacing: 0.02em;
+    }
+
+
+    .malay {
+      font-family: "Cormorant Garamond", serif;
+
+      font-size: 28px;
+
+      font-weight: 600;
+
+      margin-bottom: 8px;
+    }
+
+
+    /* BOTTOM QUOTE */
+
+    .bottom {
+      margin-top: 65px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+    }
+
+
+    .line {
+      width: 55px;
+
+      height: 1px;
+
+      background: #28241f;
+
+      opacity: 0.35;
+
+      margin-bottom: 18px;
+    }
+
+
+    .quote {
+      font-family: "Playfair Display", serif;
+
+      font-style: italic;
+
+      font-size: 14px;
+
+      opacity: 0.58;
+
+      max-width: 390px;
+
+      line-height: 1.7;
+    }
+
+
+    /* MOBILE */
+
+    @media (max-width: 600px) {
+
+      .page {
+        padding: 15px;
+      }
+
+
+      .card {
+        min-height: 94vh;
+
+        padding:
+          55px 25px 50px;
+      }
+
+
+      .top {
+        top: 27px;
+
+        left: 30px;
+
+        right: 30px;
+
+        font-size: 9px;
+      }
+
+
+      .corner {
+        width: 55px;
+
+        height: 55px;
+      }
+
+
+      .top-left {
+        top: 15px;
+
+        left: 15px;
+      }
+
+
+      .top-left::before {
+        height: 55px;
+      }
+
+
+      .top-left::after {
+        width: 55px;
+      }
+
+
+      .bottom-right {
+        bottom: 15px;
+
+        right: 15px;
+      }
+
+
+      .bottom-right::before {
+        height: 55px;
+      }
+
+
+      .bottom-right::after {
+        width: 55px;
+      }
+
+
+      .small {
+        font-size: 19px;
+      }
+
+
+      h1 {
+        font-size:
+          clamp(85px, 25vw, 125px);
+      }
+
+
+      .name {
+        font-size: 32px;
+
+        margin-top: 25px;
+      }
+
+
+      .message {
+        margin-top: 42px;
+
+        font-size: 14px;
+      }
+
+
+      .malay {
+        font-size: 24px;
+      }
+
+
+      .bottom {
+        margin-top: 55px;
+      }
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <div class="page">
+
+    <main class="card">
+
+      <!-- Decorative corners -->
+
+      <div class="corner top-left"></div>
+
+      <div class="corner bottom-right"></div>
+
+
+      <!-- Top -->
+
+      <div class="top">
+
+        <span>
+          @drwneryysa
+        </span>
+
+        <span>
+          a little hello
+        </span>
+
+      </div>
+
+
+      <!-- Main content -->
+
+      <div class="content">
+
+
+        <div class="small">
+          a little message, just for you
+        </div>
+
+
+        <h1>
+          Hello
+        </h1>
+
+
+        <div class="name">
+          أوين
+        </div>
+
+
+        <!-- Malay message -->
+
+        <div class="message">
+
+          <div class="malay">
+            Apa khabar?
+          </div>
+
+          <div>
+            Bagaimana keadaan anda dan pelajar-pelajar anda?
+          </div>
+
+        </div>
+
+
+        <!-- Quote -->
+
+        <div class="bottom">
+
+          <div class="line"></div>
+
+          <div class="quote">
+
+            Sometimes, a simple hello is enough
+            to make an ordinary day feel a little
+            more beautiful.
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+</body>
+
+</html>
